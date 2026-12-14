@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>수정쌤의 기타 교실 - 방과후 학교 초등 기타 학습 보조 앱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --wood-dark: #5C3D2E;
+      --wood-mid: #8B5E3C;
+      --wood-light: #D4A373;
+      --wood-pale: #F3E8DC;
+      --sage-dark: #2F6F5E;
+      --sage-main: #4A9079;
+      --sage-light: #E6F4EF;
+      --star-gold: #F4B400;
+      --star-bg: #FFF8E1;
+      --coral: #E07A5F;
+      --text-main: #33261E;
+      --text-sub: #6E5B4F;
+      --border-soft: #E8DDD2;
+      --shadow-sm: 0 4px 12px rgba(92, 61, 46, 0.08);
+      --shadow-md: 0 8px 24px rgba(92, 61, 46, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .font-title {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--wood-dark) 0%, var(--wood-mid) 100%);
+      color: #FFF;
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.15;
+      color: #FFF;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFF;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .student-chip {
+      background: rgba(255, 255, 255, 0.22);
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--sage-main);
+      color: #FFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .icon-btn.muted {
+      background: #8D8178;
+    }
+
+    .guide-btn {
+      background: #FFF3DC;
+      color: var(--wood-dark);
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Navigation Tabs */
+    .tab-nav-wrap {
+      background: #FFFDF9;
+      border-bottom: 2px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .tab-nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tab-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 14px;
+      background: var(--wood-pale);
+      color: var(--wood-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .tab-btn.active {
+      background: var(--wood-dark);
+      color: #FFF;
+      box-shadow: 0 4px 10px rgba(92, 61, 46, 0.22);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      color: var(--wood-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      margin: 0 0 16px;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--wood-dark);
+      color: #FFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.28s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--wood-mid);
+      color: #FFF;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: var(--wood-dark);
+    }
+
+    .btn-sage {
+      background: var(--sage-main);
+      color: #FFF;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-sage:hover {
+      background: var(--sage-dark);
+    }
+
+    .btn-outline {
+      background: #FFF;
+      color: var(--wood-dark);
+      border: 2px solid var(--border-soft);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-gold {
+      background: #FFD166;
+      color: var(--wood-dark);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-danger {
+      background: #FCE8E6;
+      color: #B9382C;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    /* TAB 1: Strings */
+    .guitar-body {
+      background: linear-gradient(180deg, #6E4733 0%, #4E3122 100%);
+      border-radius: 18px;
+      padding: 18px 14px;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .soundhole {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1E130D 62%, #C99562 64%, #8E5B32 72%, transparent 74%);
+      top: 50%;
+      left: 58%;
+      transform: translate(-50%, -50%);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .string-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 8px;
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .string-row:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .string-badge {
+      min-width: 78px;
+      background: #FFF8F0;
+      color: var(--wood-dark);
+      border-radius: 10px;
+      padding: 6px 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .string-badge span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--wood-mid);
+    }
+
+    .string-wire-wrap {
+      flex: 1;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .string-wire {
+      width: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #E8CFA8, #FFF5E4, #D9B682);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+      transform-origin: center;
+    }
+
+    .string-wire.vibrating {
+      animation: vibrate 0.32s ease-out;
+      background: #FFE066;
+    }
+
+    @keyframes vibrate {
+      0% { transform: translateY(0); }
+      20% { transform: translateY(-4px); }
+      40% { transform: translateY(4px); }
+      60% { transform: translateY(-2.5px); }
+      80% { transform: translateY(2px); }
+      100% { transform: translateY(0); }
+    }
+
+    .string-note-pill {
+      min-width: 48px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .string-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .string-tip-box {
+      margin-top: 14px;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* TAB 2: Chords */
+    .chord-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chord-chip {
+      padding: 9px 15px;
+      border-radius: 12px;
+      background: var(--wood-pale);
+      color: var(--wood-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chord-chip.active {
+      background: var(--wood-dark);
+      color: #FFF;
+    }
+
+    .chord-chip.done {
+      border-color: var(--sage-main);
+    }
+
+    .chord-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .chord-detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .diagram-box {
+      background: #FFFBF5;
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .chord-info-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      color: var(--wood-dark);
+    }
+
+    .chord-level {
+      display: inline-block;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .finger-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .finger-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F6F1EB;
+    }
+
+    .dot-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .tip-panel {
+      background: #FFF9EE;
+      border-left: 4px solid var(--wood-light);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin: 12px 0 16px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* TAB 3: Rhythm */
+    .rhythm-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .rhythm-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      background: #FFFBF6;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .control-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-pill {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--wood-pale);
+      color: var(--wood-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .choice-pill.active {
+      background: var(--sage-main);
+      color: #FFF;
+    }
+
+    .beat-stage {
+      background: #FFFBF5;
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px 12px;
+      margin-bottom: 16px;
+    }
+
+    .beat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+      gap: 10px;
+    }
+
+    .beat-cell {
+      background: #FFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+      transition: transform 0.1s ease, background-color 0.1s ease;
+    }
+
+    .beat-cell.active {
+      background: #FFF3C4;
+      border-color: var(--star-gold);
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(244, 180, 0, 0.25);
+    }
+
+    .beat-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .beat-arrow {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 4px 0;
+      color: var(--wood-dark);
+    }
+
+    .beat-arrow.rest {
+      color: #B8ACA3;
+    }
+
+    .beat-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    /* TAB 4: Songs */
+    .song-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .song-chip {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--wood-pale);
+      color: var(--wood-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .song-chip.active {
+      background: var(--wood-dark);
+      color: #FFF;
+    }
+
+    .song-stage {
+      background: #FFFBF5;
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .song-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .song-cards-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .song-cards-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .current-chord-panel {
+      background: #FFF;
+      border: 3px solid var(--wood-mid);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .next-chord-panel {
+      background: var(--sage-light);
+      border: 2px dashed var(--sage-main);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .big-chord-name {
+      font-family: 'Jua', sans-serif;
+      font-size: 2.6rem;
+      color: var(--wood-dark);
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+
+    .next-chord-name {
+      font-family: 'Jua', sans-serif;
+      font-size: 2rem;
+      color: var(--sage-dark);
+      margin: 6px 0;
+    }
+
+    .lyric-bar {
+      background: var(--wood-dark);
+      color: #FFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .measure-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .measure-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #DFD3C7;
+    }
+
+    .measure-dot.active {
+      background: var(--star-gold);
+      transform: scale(1.25);
+    }
+
+    .song-progress-bar {
+      height: 10px;
+      background: #EAE0D5;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .song-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sage-main), var(--star-gold));
+      transition: width 0.25s ease;
+    }
+
+    /* TAB 5: Video Room */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .video-card {
+      background: #FFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1C1613;
+      overflow: hidden;
+    }
+
+    .video-thumb-btn {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      margin: 0;
+      position: relative;
+      display: block;
+      background: #1C1613;
+    }
+
+    .video-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.92;
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(28, 22, 19, 0.28);
+      gap: 8px;
+    }
+
+    .play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--wood-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      padding-left: 4px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .play-caption {
+      background: rgba(0, 0, 0, 0.65);
+      color: #FFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .video-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-fallback-bar {
+      background: #F6EFE8;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .video-fallback-bar a {
+      color: var(--sage-dark);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .video-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .inst-badge {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .inst-guitar {
+      background: var(--wood-pale);
+      color: var(--wood-dark);
+    }
+
+    .inst-ukulele {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+    }
+
+    .video-title {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .listen-point {
+      background: #FAF6F1;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .listen-point strong {
+      display: block;
+      color: var(--wood-dark);
+      margin-bottom: 4px;
+    }
+
+    /* TAB 6: Quiz & Stickers */
+    .profile-box {
+      background: #FFFBF5;
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .profile-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--wood-pale);
+      color: var(--wood-dark);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .profile-pill.active {
+      background: var(--sage-main);
+      color: #FFF;
+    }
+
+    .profile-del {
+      background: rgba(0, 0, 0, 0.14);
+      color: inherit;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .add-student-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 160px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border-soft);
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #FFF;
+    }
+
+    .quiz-card {
+      background: #FFFBF6;
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .quiz-opt-btn {
+      background: #FFF;
+      border: 2px solid var(--border-soft);
+      color: var(--wood-dark);
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--sage-light);
+      border-color: var(--sage-main);
+      color: var(--sage-dark);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #FCE8E6;
+      border-color: #D9534F;
+      color: #A94442;
+    }
+
+    .quiz-feedback {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-height: 24px;
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .sticker-slot {
+      background: #FAF6F1;
+      border: 2px dashed #D8CBBF;
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .sticker-slot.unlocked {
+      background: var(--star-bg);
+      border: 2px solid var(--star-gold);
+      box-shadow: 0 4px 10px rgba(244, 180, 0, 0.16);
+    }
+
+    .sticker-emoji {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 6px;
+      filter: grayscale(1) opacity(0.35);
+    }
+
+    .sticker-slot.unlocked .sticker-emoji {
+      filter: none;
+    }
+
+    .sticker-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .sticker-req {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 24, 18, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #FFF;
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--wood-dark);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--wood-pale);
+      color: var(--wood-dark);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .guide-list {
+      padding-left: 18px;
+      margin: 8px 0 16px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .guide-list li {
+      margin-bottom: 6px;
+    }
+
+    .guide-box {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      padding: 18px 14px 28px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      border-top: 1px solid var(--border-soft);
+      background: #FFFDF9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <div class="brand-icon" aria-hidden="true">🎸</div>
+        <div class="brand-text">
+          <h1>수정쌤의 기타 교실</h1>
+          <p>방과후 학교 초등 기타 학습 보조 앱</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button class="pill-badge student-chip" id="headerStudentBtn" title="학생 프로필 변경">
+          👤 <span id="headerStudentName">우리 반 학생</span>
+        </button>
+        <div class="pill-badge" title="현재 모은 별">
+          ⭐ <span id="headerStarCount">0</span>
+        </div>
+        <button class="icon-btn" id="soundToggleBtn" title="소리 켜기/끄기" aria-label="소리 켜기/끄기">🔊</button>
+        <button class="guide-btn" id="openGuideBtn">📋 수업 활용 안내</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="tab-nav-wrap" aria-label="학습 메뉴">
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="strings">🎸 줄 알기</button>
+      <button class="tab-btn" data-tab="chords">📖 코드 도감</button>
+      <button class="tab-btn" data-tab="rhythm">🥁 리듬 연습</button>
+      <button class="tab-btn" data-tab="songs">🎵 동요 따라치기</button>
+      <button class="tab-btn" data-tab="videos">🎬 시범 연주 감상실</button>
+      <button class="tab-btn" data-tab="quiz">⭐ 퀴즈 &amp; 스티커</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- TAB 1: 줄 알기 -->
+    <section class="tab-panel active" id="panel-strings">
+      <div class="section-card">
+        <h2 class="section-title">🎸 기타 6개의 줄을 튕겨 보세요</h2>
+        <p class="section-desc">가장 굵은 6번줄(낮은 미)부터 가장 얇은 1번줄(높은 미)까지 누르거나 손가락으로 쓱~ 쓸어내려 소리를 들어보세요.</p>
+
+        <div class="guitar-body" id="guitarStringsBoard">
+          <div class="soundhole"></div>
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="string-actions">
+          <button class="btn-primary" id="strumAllDownBtn">⬇️ 전체 줄 다운 스트로크</button>
+          <button class="btn-sage" id="strumAllUpBtn">⬆️ 전체 줄 업 스트로크</button>
+        </div>
+
+        <div class="string-tip-box">
+          💡 <strong>기억하기 꿀팁:</strong> 위에서 아래로(6번줄 → 1번줄) 줄 이름은 <strong>미 · 라 · 레 · 솔 · 시 · 미</strong>예요! 아이폰·아이패드에서 소리가 안 나면 측면 무음 스위치를 해제해 주세요.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 코드 도감 -->
+    <section class="tab-panel" id="panel-chords">
+      <div class="section-card">
+        <h2 class="section-title">📖 초등 필수 기타 코드 도감</h2>
+        <p class="section-desc">색깔별 손가락 번호를 보고 코드를 익힌 뒤, 소리를 들어보며 함께 연습해 보세요.</p>
+
+        <div class="chord-selector" id="chordSelector"></div>
+
+        <div class="chord-detail-grid">
+          <div class="diagram-box">
+            <div id="chordSvgContainer"></div>
+            <div class="finger-legend">
+              <span class="finger-tag"><span class="dot-swatch" style="background:#E07A5F;"></span>1 검지</span>
+              <span class="finger-tag"><span class="dot-swatch" style="background:#4A9079;"></span>2 중지</span>
+              <span class="finger-tag"><span class="dot-swatch" style="background:#3B82F6;"></span>3 약지</span>
+              <span class="finger-tag"><span class="dot-swatch" style="background:#9B5DE5;"></span>4 새끼</span>
+            </div>
+          </div>
+
+          <div class="chord-info-box">
+            <span class="chord-level" id="chordLevel">기초 코드</span>
+            <h3 id="chordTitle">C 코드</h3>
+            <p id="chordSubtitle" style="margin:0; color:var(--text-sub); font-size:0.92rem;"></p>
+
+            <div class="tip-panel" id="chordTip"></div>
+
+            <div class="action-row">
+              <button class="btn-primary" id="playChordStrumBtn">🎸 스트로크 듣기</button>
+              <button class="btn-outline" id="playChordArpBtn">🎵 한 줄씩 듣기</button>
+              <button class="btn-gold" id="markChordDoneBtn">⭐ 연습 완료 (+1)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 리듬 연습 -->
+    <section class="tab-panel" id="panel-rhythm">
+      <div class="section-card">
+        <h2 class="section-title">🥁 신나는 기타 리듬 연습</h2>
+        <p class="section-desc">거북이 속도부터 차근차근 화살표 방향(다운 ↓ / 업 ↑)에 맞춰 오른손 스트로크를 연습해 보세요.</p>
+
+        <div class="rhythm-controls">
+          <div class="control-group">
+            <span class="control-label">1. 빠르기 선택 (현재: <span id="rhythmBpmText">80</span> BPM)</span>
+            <div class="pill-grid" id="bpmChoiceGroup">
+              <button class="choice-pill" data-bpm="60">🐢 거북이 (60)</button>
+              <button class="choice-pill active" data-bpm="80">🐰 토끼 (80)</button>
+              <button class="choice-pill" data-bpm="100">🐶 강아지 (100)</button>
+              <button class="choice-pill" data-bpm="120">🐆 치타 (120)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">2. 리듬 패턴 &amp; 반주 코드</span>
+            <div class="pill-grid" id="patternChoiceGroup" style="margin-bottom:8px;"></div>
+            <div class="pill-grid" id="rhythmChordGroup">
+              <button class="choice-pill active" data-rchord="C">C 코드</button>
+              <button class="choice-pill" data-rchord="G">G 코드</button>
+              <button class="choice-pill" data-rchord="Am">Am 코드</button>
+              <button class="choice-pill" data-rchord="D">D 코드</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="beat-stage">
+          <div class="beat-grid" id="beatGrid"></div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-sage" id="rhythmToggleBtn">▶️ 리듬 시작하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 동요 따라치기 -->
+    <section class="tab-panel" id="panel-songs">
+      <div class="section-card">
+        <h2 class="section-title">🎵 동요 &amp; 연주곡 따라치기</h2>
+        <p class="section-desc">다음에 나올 코드를 미리 보면서 반주에 맞춰 연주해 보세요. 끝까지 완주하면 별 2개를 드려요!</p>
+
+        <div class="song-tabs" id="songSelector"></div>
+
+        <div class="song-stage">
+          <div class="song-header-bar">
+            <div>
+              <h3 id="songTitle" style="margin:0; font-size:1.35rem; color:var(--wood-dark);">작은 별</h3>
+              <span id="songMeta" style="font-size:0.84rem; color:var(--text-sub);">사용 코드: C, F, G · 4/4박자</span>
+            </div>
+            <div class="action-row">
+              <button class="btn-outline" id="songDemoVideoBtn" style="display:none;">🎬 시범 연주 보기</button>
+              <select id="songSpeedSelect" class="choice-pill" aria-label="곡 빠르기" style="border:1px solid var(--border-soft);">
+                <option value="0.8">🐢 천천히 (0.8배)</option>
+                <option value="1" selected>🐰 보통 속도 (1.0배)</option>
+                <option value="1.15">🐶 조금 빠르게 (1.15배)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="song-progress-bar">
+            <div class="song-progress-fill" id="songProgressFill"></div>
+          </div>
+
+          <div class="lyric-bar" id="songLyricBar">재생 버튼을 눌러 연주를 시작해 보세요!</div>
+
+          <div class="measure-dots" id="songMeasureDots">
+            <span class="measure-dot"></span>
+            <span class="measure-dot"></span>
+            <span class="measure-dot"></span>
+            <span class="measure-dot"></span>
+          </div>
+
+          <div class="song-cards-row">
+            <div class="current-chord-panel">
+              <div style="font-size:0.84rem; font-weight:700; color:var(--wood-mid);">지금 잡을 코드</div>
+              <div class="big-chord-name" id="songCurrentChord">C</div>
+              <div id="songCurrentSvg" style="display:flex; justify-content:center;"></div>
+            </div>
+
+            <div class="next-chord-panel">
+              <div style="font-size:0.85rem; font-weight:700; color:var(--sage-dark);">👀 다음 코드 미리보기</div>
+              <div class="next-chord-name" id="songNextChord">F</div>
+              <div id="songNextHint" style="font-size:0.84rem; color:var(--text-sub);">미리 손가락을 준비해 보세요!</div>
+            </div>
+          </div>
+
+          <div class="action-row" style="justify-content:center;">
+            <button class="btn-sage" id="songPlayBtn">▶️ 따라치기 시작</button>
+            <button class="btn-outline" id="songResetBtn">🔄 처음으로</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 시범 연주 감상실 -->
+    <section class="tab-panel" id="panel-videos">
+      <div class="section-card">
+        <h2 class="section-title">🎬 시범 연주 감상실</h2>
+        <p class="section-desc">선생님의 통기타·우쿨렐레 시범 연주를 감상하며 아르페지오와 리듬의 느낌을 익혀보세요. (순수 학습 감상 전용)</p>
+
+        <div class="filter-row" id="videoFilterRow">
+          <button class="choice-pill active" data-vfilter="all">전체 보기</button>
+          <button class="choice-pill" data-vfilter="통기타">🎸 통기타</button>
+          <button class="choice-pill" data-vfilter="우쿨렐레">🪕 우쿨렐레</button>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 퀴즈 & 스티커 -->
+    <section class="tab-panel" id="panel-quiz">
+      <div class="section-card">
+        <h2 class="section-title">👤 학생별 학습 기록 (공용 태블릿 지원)</h2>
+        <p class="section-desc">이름을 선택하거나 추가하면 각 학생의 별과 칭찬 스티커가 이 기기에 안전하게 저장됩니다.</p>
+
+        <div class="profile-box">
+          <div style="font-size:0.88rem; font-weight:700; color:var(--wood-dark);">현재 학생 선택</div>
+          <div class="profile-list" id="studentProfileList"></div>
+          <div class="add-student-row">
+            <input type="text" id="newStudentInput" class="text-input" placeholder="새 학생 이름 입력 (예: 김하늘)" maxlength="12" />
+            <button class="btn-primary" id="addStudentBtn">+ 학생 추가</button>
+          </div>
+        </div>
+
+        <h2 class="section-title">🧩 기타 기초 복습 퀴즈</h2>
+        <p class="section-desc">문제를 맞힐 때마다 별 1개를 얻어 칭찬 스티커를 모을 수 있어요!</p>
+
+        <div class="quiz-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <span class="chord-level" id="quizTypeBadge" style="margin:0;">줄 이름 퀴즈</span>
+            <button class="btn-outline" id="nextQuizBtn" style="padding:6px 12px; font-size:0.84rem;">다음 문제 →</button>
+          </div>
+          <h3 id="quizQuestion" style="margin:0 0 12px; font-size:1.15rem;">문제를 불러오는 중...</h3>
+          <div id="quizMediaArea" style="display:flex; justify-content:center; margin-bottom:10px;"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+
+        <h2 class="section-title">🌟 나의 칭찬 스티커판</h2>
+        <p class="section-desc">코드 연습 완료(+1), 동요 완주(+2), 퀴즈 정답(+1)으로 별을 모아 8개의 스티커를 모두 채워보세요!</p>
+
+        <div style="background:var(--star-bg); border:1px solid #F4D58D; border-radius:12px; padding:12px 14px; font-weight:700; color:var(--wood-dark); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <span>현재 모은 별: ⭐ <span id="stickerStarTotal">0</span>개</span>
+          <span>연습 완료한 코드: <span id="practicedChordCount">0</span> / 8개</span>
+        </div>
+
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    수정쌤의 기타 교실 · 방과후 학교 초등 기타 학습용 비영리 교육 자료<br />
+    별도 회원가입이나 개인정보 수집 없이 기기 내부에만 학습 기록이 저장됩니다.
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Modal: 수업 활용 안내 -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="guideModalTitle">📋 방과후 기타 수업 활용 안내</h2>
+        <button class="modal-close" id="closeGuideBtn" aria-label="닫기">✕</button>
+      </div>
+
+      <h3 style="margin:0 0 6px; font-size:1.05rem; color:var(--wood-dark);">1. 교육 목표</h3>
+      <ul class="guide-list">
+        <li><strong>시각·청각 연계 학습:</strong> 기타 6줄의 음정과 초등 필수 8개 코드를 직접 눌러 소리로 확인하며 흥미를 높입니다.</li>
+        <li><strong>자기주도적 리듬·합주 연습:</strong> 거북이(60 BPM)부터 치타(120 BPM)까지 수준별 속도 조절과 '다음 코드 미리보기'로 초보자도 쉽게 동요를 완주할 수 있습니다.</li>
+        <li><strong>긍정적 학습 동기 부여:</strong> 순수 학습 활동(코드 연습, 동요 완주, 복습 퀴즈)을 통해서만 칭찬 스티커를 획득합니다.</li>
+      </ul>
+
+      <h3 style="margin:0 0 6px; font-size:1.05rem; color:var(--wood-dark);">2. 교실 및 가정 연계 활용법</h3>
+      <ul class="guide-list">
+        <li><strong>전자칠판 수업:</strong> '줄 알기'와 '코드 도감'을 화면에 띄워 전체 학생이 함께 손가락 위치와 소리를 확인합니다.</li>
+        <li><strong>공용 태블릿 수업:</strong> '퀴즈 &amp; 스티커' 탭에서 학생별 이름을 추가해 개별 진도를 관리할 수 있습니다.</li>
+        <li><strong>가정 복습:</strong> 별도 앱 설치나 로그인 없이 링크(QR 코드)만으로 가정에서 안전하게 복습할 수 있습니다.</li>
+      </ul>
+
+      <div class="guide-box">
+        🔒 <strong>공교육 안전 및 비영리 원칙:</strong> 본 앱은 상업적 광고, 외부 채널 유도, 회원가입, 서버 개인정보 수집을 일절 포함하지 않으며, 모든 학습 기록은 사용자 기기 내부(localStorage)에만 보관됩니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: 동요 시범 연주 보기 -->
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="demoModalTitle">🎬 시범 연주 보기</h2>
+        <button class="modal-close" id="closeDemoBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="video-stage" id="demoModalPlayer" style="border-radius:12px; margin-bottom:10px;"></div>
+      <div class="video-fallback-bar" id="demoModalFallback" style="border-radius:10px; border:1px solid var(--border-soft);"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. Web Audio API - Karplus-Strong Acoustic Guitar Engine
+       ========================================================= */
+    const GuitarAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume();
+        }
+        return ctx;
+      }
+
+      function setMuted(val) {
+        muted = val;
+      }
+
+      function isMuted() {
+        return muted;
+      }
+
+      function pluck(freq, delaySec = 0, duration = 2.0, volume = 0.42) {
+        if (muted || !freq) return;
+        const audioCtx = ensureCtx();
+        const sampleRate = audioCtx.sampleRate;
+        const length = Math.floor(sampleRate * duration);
+        const buffer = audioCtx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+
+        const period = Math.max(2, Math.round(sampleRate / freq));
+        const ring = new Float32Array(period);
+
+        // Initial warm noise burst
+        for (let i = 0; i < period; i++) {
+          ring[i] = (Math.random() * 2 - 1);
+        }
+        // Gentle low-pass smoothing on initial excitation for nylon/acoustic warmth
+        for (let pass = 0; pass < 2; pass++) {
+          for (let i = 1; i < period; i++) {
+            ring[i] = 0.5 * (ring[i] + ring[i - 1]);
+          }
+        }
+
+        const decay = freq < 160 ? 0.9965 : 0.9945;
+        let idx = 0;
+        for (let i = 0; i < length; i++) {
+          const current = ring[idx];
+          const next = ring[(idx + 1) % period];
+          data[i] = current;
+          ring[idx] = 0.5 * (current + next) * decay;
+          idx = (idx + 1) % period;
+        }
+
+        const source = audioCtx.createBufferSource();
+        source.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = Math.min(3400, freq * 8.5);
+
+        const gain = audioCtx.createGain();
+        const startTime = audioCtx.currentTime + delaySec;
+        gain.gain.setValueAtTime(volume, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        source.start(startTime);
+      }
+
+      function strum(freqs, direction = 'down', spread = 0.032, volume = 0.28) {
+        if (muted) return;
+        const list = direction === 'up' ? [...freqs].reverse() : freqs;
+        let offset = 0;
+        list.forEach((f) => {
+          if (f) {
+            pluck(f, offset, 1.85, volume);
+            offset += spread;
+          }
+        });
+      }
+
+      function playClick(accent = false) {
+        if (muted) return;
+        const audioCtx = ensureCtx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = accent ? 920 : 620;
+        const now = audioCtx.currentTime;
+        gain.gain.setValueAtTime(accent ? 0.14 : 0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      }
+
+      function playChime(success = true) {
+        if (muted) return;
+        const notes = success ? [523.25, 659.25, 783.99] : [311.13, 277.18];
+        notes.forEach((n, i) => pluck(n, i * 0.09, 0.7, 0.25));
+      }
+
+      return { pluck, strum, playClick, playChime, setMuted, isMuted };
+    })();
+
+    /* =========================================================
+       2. Musical Data (Strings, Chords, Rhythms, Songs, Videos)
+       ========================================================= */
+    const STRINGS = [
+      { num: 6, kor: '미', eng: 'E2', freq: 82.41, thickness: 6.5, desc: '가장 굵고 낮은 소리' },
+      { num: 5, kor: '라', eng: 'A2', freq: 110.00, thickness: 5.5, desc: '두 번째로 굵은 줄' },
+      { num: 4, kor: '레', eng: 'D3', freq: 146.83, thickness: 4.5, desc: '중간 낮은 소리' },
+      { num: 3, kor: '솔', eng: 'G3', freq: 196.00, thickness: 3.5, desc: '맑은 중간 소리' },
+      { num: 2, kor: '시', eng: 'B3', freq: 246.94, thickness: 2.5, desc: '가늘고 높은 소리' },
+      { num: 1, kor: '미', eng: 'E4', freq: 329.63, thickness: 1.8, desc: '가장 얇고 높은 소리' }
+    ];
+
+    function fretFreq(stringIdx0to5, fret) {
+      if (fret === null || fret === undefined) return null;
+      const openFreq = STRINGS[stringIdx0to5].freq;
+      return openFreq * Math.pow(2, fret / 12);
+    }
+
+    const FINGER_COLORS = {
+      1: '#E07A5F',
+      2: '#4A9079',
+      3: '#3B82F6',
+      4: '#9B5DE5'
+    };
+
+    // frets array: [6th, 5th, 4th, 3rd, 2nd, 1st] (null = X mute, 0 = O open)
+    const CHORDS = {
+      C: {
+        name: 'C',
+        title: 'C 코드 (다장조 기본)',
+        level: '초급 · 1단계',
+        subtitle: '동요에 가장 많이 나오는 밝고 경쾌한 코드예요.',
+        frets: [null, 3, 2, 0, 1, 0],
+        fingers: [null, 3, 2, null, 1, null],
+        tip: '손가락 끝을 동그랗게 세워서 1번줄과 3번줄이 다른 손가락에 닿지 않게 눌러보세요. 6번줄(X)은 치지 않고 5번줄부터 내려쳐요!'
+      },
+      G: {
+        name: 'G',
+        title: 'G 코드 (사장조 기본)',
+        level: '초급 · 1단계',
+        subtitle: 'C 코드의 가장 친한 단짝 친구 같은 코드예요.',
+        frets: [3, 2, 0, 0, 0, 3],
+        fingers: [2, 1, null, null, null, 3],
+        tip: '6번줄부터 1번줄까지 모든 줄을 시원하게 칠 수 있어요. 손가락을 넓게 벌리기 어렵다면 1번줄 3프렛만 눌러도 연습할 수 있어요.'
+      },
+      Am: {
+        name: 'Am',
+        title: 'Am 코드 (가단조)',
+        level: '초급 · 1단계',
+        subtitle: '조금 차분하고 감성적인 느낌을 주는 코드예요.',
+        frets: [null, 0, 2, 2, 1, 0],
+        fingers: [null, null, 2, 3, 1, null],
+        tip: 'C 코드에서 3번 약지 손가락만 3번줄 2프렛으로 쏙 옮기면 바로 Am 코드가 돼요! 코드 바꾸기가 아주 쉬워요.'
+      },
+      Em: {
+        name: 'Em',
+        title: 'Em 코드 (마단조)',
+        level: '입문 · 가장 쉬움',
+        subtitle: '손가락 딱 2개만 잡으면 되는 가장 쉬운 코드예요.',
+        frets: [0, 2, 2, 0, 0, 0],
+        fingers: [null, 2, 3, null, null, null],
+        tip: '중지(2)와 약지(3)를 나란히 5번줄·4번줄 2프렛에 붙여서 잡아보세요. 모든 줄을 다 쳐도 멋진 소리가 나요.'
+      },
+      D: {
+        name: 'D',
+        title: 'D 코드 (라장조)',
+        level: '초급 · 2단계',
+        subtitle: '삼각형 모양으로 잡는 맑고 높은 소리 코드예요.',
+        frets: [null, null, 0, 2, 3, 2],
+        fingers: [null, null, null, 1, 3, 2],
+        tip: '아래쪽 3개 줄에 작은 역삼각형 모양을 만들어요. 4번줄부터 1번줄까지만 가볍게 쳐주세요.'
+      },
+      F: {
+        name: '쉬운 F',
+        title: '쉬운 F 코드 (바장조 입문)',
+        level: '초급 · 2단계',
+        subtitle: '어려운 하이코드 대신 초등학생 손에 맞게 잡는 쉬운 F예요.',
+        frets: [null, null, 3, 2, 1, 1],
+        fingers: [null, null, 3, 2, 1, 1],
+        tip: '검지(1)로 1번줄과 2번줄 1프렛을 살짝 눕혀 같이 누르거나, 1번줄을 울리지 않고 4~2번줄만 계단 모양으로 눌러도 좋아요.'
+      },
+      A7: {
+        name: 'A7',
+        title: 'A7 코드 (세븐스 입문)',
+        level: '초급 · 2단계',
+        subtitle: '다음 코드로 자연스럽게 넘어가게 해주는 징검다리 코드예요.',
+        frets: [null, 0, 2, 0, 2, 0],
+        fingers: [null, null, 2, null, 3, null],
+        tip: '2프렛에서 4번줄과 2번줄 사이를 한 줄 비워두고 두 손가락으로 잡아요. 3번줄이 맑게 울리게 손가락을 세워주세요.'
+      },
+      Dm: {
+        name: 'Dm',
+        title: 'Dm 코드 (라단조)',
+        level: '초급 · 2단계',
+        subtitle: '서정적인 동요와 발라드 곡에 자주 쓰이는 코드예요.',
+        frets: [null, null, 0, 2, 3, 1],
+        fingers: [null, null, null, 2, 3, 1],
+        tip: '검지(1)가 1번줄 1프렛, 중지(2)가 3번줄 2프렛, 약지(3)가 2번줄 3프렛에 계단처럼 놓여요. 4번줄부터 쳐주세요.'
+      }
+    };
+
+    const CHORD_ORDER = ['C', 'G', 'Am', 'Em', 'D', 'F', 'A7', 'Dm'];
+
+    function getChordFreqs(chordKey) {
+      const ch = CHORDS[chordKey];
+      if (!ch) return [];
+      return ch.frets.map((fret, idx) => fretFreq(idx, fret));
+    }
+
+    const RHYTHM_PATTERNS = [
+      {
+        id: 'basic4',
+        name: '기본 4비트',
+        subdivisions: 1,
+        steps: [
+          { label: '1', dir: 'down', text: '다운' },
+          { label: '2', dir: 'down', text: '다운' },
+          { label: '3', dir: 'down', text: '다운' },
+          { label: '4', dir: 'down', text: '다운' }
+        ]
+      },
+      {
+        id: 'basic8',
+        name: '신나는 8비트',
+        subdivisions: 2,
+        steps: [
+          { label: '1', dir: 'down', text: '다운' },
+          { label: '&', dir: 'up', text: '업' },
+          { label: '2', dir: 'down', text: '다운' },
+          { label: '&', dir: 'up', text: '업' },
+          { label: '3', dir: 'down', text: '다운' },
+          { label: '&', dir: 'up', text: '업' },
+          { label: '4', dir: 'down', text: '다운' },
+          { label: '&', dir: 'up', text: '업' }
+        ]
+      },
+      {
+        id: 'calypso',
+        name: '칼립소 리듬',
+        subdivisions: 2,
+        steps: [
+          { label: '1', dir: 'down', text: '다운' },
+          { label: '&', dir: 'rest', text: '헛손' },
+          { label: '2', dir: 'down', text: '다운' },
+          { label: '&', dir: 'up', text: '업' },
+          { label: '3', dir: 'rest', text: '헛손' },
+          { label: '&', dir: 'up', text: '업' },
+          { label: '4', dir: 'down', text: '다운' },
+          { label: '&', dir: 'up', text: '업' }
+        ]
+      },
+      {
+        id: 'waltz',
+        name: '왈츠 (3/4박자)',
+        subdivisions: 1,
+        steps: [
+          { label: '1 (강)', dir: 'down', text: '쿵' },
+          { label: '2 (약)', dir: 'down', text: '짝' },
+          { label: '3 (약)', dir: 'down', text: '짝' }
+        ]
+      }
+    ];
+
+    const SONGS = [
+      {
+        id: 'twinkle',
+        title: '작은 별',
+        bpm: 84,
+        meta: '사용 코드: C, 쉬운 F, G · 4/4박자',
+        videoId: null,
+        measures: [
+          { chord: 'C', lyric: '반짝 반짝 작은 별' },
+          { chord: 'F', lyric: '아름답게' },
+          { chord: 'C', lyric: '비치네' },
+          { chord: 'G', lyric: '동쪽 하늘에서도' },
+          { chord: 'C', lyric: '서쪽 하늘에서도' },
+          { chord: 'F', lyric: '반짝 반짝' },
+          { chord: 'G', lyric: '작은 별 아름답게' },
+          { chord: 'C', lyric: '비치네 🎵' }
+        ]
+      },
+      {
+        id: 'bears',
+        title: '곰 세 마리',
+        bpm: 92,
+        meta: '사용 코드: C, G · 4/4박자',
+        videoId: null,
+        measures: [
+          { chord: 'C', lyric: '곰 세 마리가 한 집에 있어' },
+          { chord: 'C', lyric: '아빠 곰 엄마 곰 애기 곰' },
+          { chord: 'G', lyric: '아빠 곰은 뚱뚱해' },
+          { chord: 'C', lyric: '엄마 곰은 날씬해' },
+          { chord: 'G', lyric: '애기 곰은 너무 귀여워' },
+          { chord: 'C', lyric: '으쓱 으쓱 잘한다! 🐻' }
+        ]
+      },
+      {
+        id: 'butterfly',
+        title: '나비야',
+        bpm: 88,
+        meta: '사용 코드: C, G · 4/4박자',
+        videoId: null,
+        measures: [
+          { chord: 'C', lyric: '나비야 나비야' },
+          { chord: 'G', lyric: '이리 날아 오너라' },
+          { chord: 'C', lyric: '노랑나비 흰나비' },
+          { chord: 'G', lyric: '춤을 추며 오너라' },
+          { chord: 'C', lyric: '봄바람에 꽃잎도' },
+          { chord: 'G', lyric: '방긋방긋 웃으며' },
+          { chord: 'C', lyric: '참새도 짹짹짹' },
+          { chord: 'C', lyric: '노래하며 춤춘다 🦋' }
+        ]
+      },
+      {
+        id: 'schoolbell',
+        title: '학교종',
+        bpm: 90,
+        meta: '사용 코드: C, 쉬운 F, G · 4/4박자',
+        videoId: null,
+        measures: [
+          { chord: 'C', lyric: '학교종이 땡땡땡' },
+          { chord: 'F', lyric: '어서 모이자' },
+          { chord: 'C', lyric: '선생님이 우리를' },
+          { chord: 'G', lyric: '기다리신다' },
+          { chord: 'C', lyric: '학교종이 땡땡땡' },
+          { chord: 'F', lyric: '어서 모이자' },
+          { chord: 'G', lyric: '선생님이 우리를' },
+          { chord: 'C', lyric: '기다리신다 🔔' }
+        ]
+      },
+      {
+        id: 'jinglebells',
+        title: '종소리 울려라 (징글벨)',
+        bpm: 96,
+        meta: '사용 코드: C, 쉬운 F, G · 4/4박자 · 시범 영상 연동',
+        videoId: '7BanJFQnBO4',
+        videoTitle: '크리스마스 캐롤 메들리 (종소리 울려라 외)',
+        measures: [
+          { chord: 'C', lyric: '종소리 울려라 종소리 울려' },
+          { chord: 'C', lyric: '우리 썰매 빨리 달려' },
+          { chord: 'F', lyric: '종소리 울려라' },
+          { chord: 'G', lyric: '기쁜 노래 부르며' },
+          { chord: 'C', lyric: '빨리 달리자' },
+          { chord: 'F', lyric: '종소리 울려라' },
+          { chord: 'G', lyric: '종소리 울려라' },
+          { chord: 'C', lyric: '기쁜 날이 왔구나! 🎄' }
+        ]
+      },
+      {
+        id: 'magiccastle',
+        title: '마법의 성',
+        bpm: 76,
+        meta: '사용 코드: C, G, Am, Em, 쉬운 F, Dm · 4/4박자 · 시범 영상 연동',
+        videoId: '8Zb2q8UQR0M',
+        videoTitle: '더 클래식 - 마법의 성',
+        measures: [
+          { chord: 'C', lyric: '믿을 수 있나요 나의 꿈속에서' },
+          { chord: 'G', lyric: '너는 마법에 빠진 공주란 걸' },
+          { chord: 'Am', lyric: '언제나 너를 향한 몸짓엔' },
+          { chord: 'Em', lyric: '수많은 어려움뿐이지만' },
+          { chord: 'F', lyric: '그러나 언제나 굳은 다짐뿐이죠' },
+          { chord: 'C', lyric: '다시 너를 구하고 말 거라고' },
+          { chord: 'Dm', lyric: '두 손을 모아 기도했죠' },
+          { chord: 'G', lyric: '끝없는 용기와 지혜 달라고' },
+          { chord: 'C', lyric: '자유롭게 저 하늘을 날아가도 놀라지 말아요 ✨' }
+        ]
+      }
+    ];
+
+    const VIDEOS = [
+      {
+        id: 'mgYEv3jdetQ',
+        title: '잔나비 - 주저하는 연인들을 위해',
+        instrument: '통기타',
+        point: '통기타 핑거스타일의 따뜻한 음색과 오른손 손가락이 줄을 뜯는 부드러운 움직임을 관찰해 보세요.',
+        songId: null
+      },
+      {
+        id: '8Zb2q8UQR0M',
+        title: '더 클래식 - 마법의 성',
+        instrument: '우쿨렐레',
+        point: '부드러운 아르페지오와 잔잔한 선율의 강약 조절을 느끼며 들어보세요.',
+        songId: 'magiccastle',
+        songBtnText: '🎸 마법의 성 코드 연습하러 가기 →'
+      },
+      {
+        id: '7BanJFQnBO4',
+        title: '크리스마스 캐롤 메들리 (종소리 울려라 외)',
+        instrument: '우쿨렐레',
+        point: '경쾌한 캐롤 리듬과 밝은 코드 전환의 박자감을 함께 느껴보세요.',
+        songId: 'jinglebells',
+        songBtnText: '🎸 종소리 울려라 코드 연습하러 가기 →'
+      },
+      {
+        id: 'OljEYPa5_ZI',
+        title: '이웃집 토토로 (My Neighbor Totoro)',
+        instrument: '우쿨렐레',
+        point: '통통 튀는 리듬과 동심 가득한 멜로디의 밝은 표현력을 들어보세요.',
+        songId: null
+      },
+      {
+        id: 'DOPhsOnS0X8',
+        title: '아로하 (슬기로운 의사생활 OST)',
+        instrument: '우쿨렐레',
+        point: '노래하듯 자연스럽게 이어지는 선율과 편안한 리듬의 흐름을 감상해 보세요.',
+        songId: null
+      },
+      {
+        id: '334FBxAiyxw',
+        title: '이루마 - Kiss the Rain',
+        instrument: '우쿨렐레',
+        point: '빗방울이 떨어지듯 한 음 한 음 또렷하게 울리는 아르페지오 표현을 들어보세요.',
+        songId: null
+      }
+    ];
+
+    const STICKERS = [
+      { emoji: '🌱', name: '기타 새싹', req: 2 },
+      { emoji: '🎵', name: '도레미 탐험가', req: 5 },
+      { emoji: '🎸', name: '코드 마스터', req: 8 },
+      { emoji: '🥁', name: '리듬 박사', req: 12 },
+      { emoji: '🌟', name: '반짝이는 연주자', req: 16 },
+      { emoji: '🦊', name: '성실한 연습왕', req: 20 },
+      { emoji: '🎼', name: '교실 음악가', req: 25 },
+      { emoji: '🏆', name: '수정쌤 기타 챔피언', req: 30 }
+    ];
+
+    const OX_QUESTIONS = [
+      { q: '기타의 6번줄은 1번줄보다 더 굵고 낮은 소리가 난다.', ans: 'O', exp: '맞아요! 6번줄이 가장 굵고 낮은 미(E), 1번줄이 가장 얇고 높은 미(E)예요.' },
+      { q: '코드를 잡을 때는 손가락을 납작하게 눕혀서 다른 줄도 함께 건드리는 게 좋다.', ans: 'X', exp: '손가락 끝을 동그랗게 세워야 옆 줄 소리가 막히지 않고 맑게 울려요!' },
+      { q: '기타의 6번줄부터 1번줄까지 기본 음이름은 미-라-레-솔-시-미 이다.', ans: 'O', exp: '정확해요! 미·라·레·솔·시·미(E-A-D-G-B-E)로 기억해 보세요.' },
+      { q: '코드표에서 줄 위에 적힌 X 표시는 그 줄을 가장 세게 치라는 뜻이다.', ans: 'X', exp: 'X 표시는 소리 내지 않고 치지 않는 줄(뮤트), O 표시는 누르지 않고 치는 개방현이에요.' },
+      { q: 'Em 코드는 손가락 2개만 사용해서 잡을 수 있는 입문 코드이다.', ans: 'O', exp: '맞아요! 5번줄과 4번줄 2프렛을 두 손가락으로 잡으면 멋진 Em 소리가 나요.' }
+    ];
+
+    /* =========================================================
+       3. Persistent Student State (localStorage)
+       ========================================================= */
+    const STORAGE_KEY = 'sujeong_guitar_classroom_v2';
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return {
+        activeId: 'default',
+        students: [
+          { id: 'default', name: '우리 반 학생', stars: 0, practicedChords: [] }
+        ]
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function getCurrentStudent() {
+      return appState.students.find((s) => s.id === appState.activeId) || appState.students[0];
+    }
+
+    function addStars(amount, reason) {
+      const stu = getCurrentStudent();
+      const prevUnlocked = STICKERS.filter((st) => stu.stars >= st.req).length;
+      stu.stars += amount;
+      const nowUnlocked = STICKERS.filter((st) => stu.stars >= st.req).length;
+      saveState();
+      syncHeaderAndStickers();
+      if (nowUnlocked > prevUnlocked) {
+        const newSt = STICKERS[nowUnlocked - 1];
+        showToast(`🎉 새 스티커 획득! ${newSt.emoji} ${newSt.name} (⭐+${amount})`);
+      } else {
+        showToast(`⭐ 별 ${amount}개 획득! ${reason}`);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    /* =========================================================
+       4. SVG Chord Diagram Renderer
+       ========================================================= */
+    function renderChordSvg(chordKey, compact = false) {
+      const ch = CHORDS[chordKey];
+      if (!ch) return '';
+      const width = compact ? 156 : 196;
+      const height = compact ? 168 : 210;
+      const padL = compact ? 22 : 28;
+      const padT = compact ? 30 : 38;
+      const gridW = width - padL * 2;
+      const gridH = height - padT - 20;
+      const colGap = gridW / 5;
+      const rowGap = gridH / 4;
+
+      let svg = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-label="${ch.name} 코드 운지표">`;
+
+      // Nut
+      svg += `<rect x="${padL - 2}" y="${padT - 3}" width="${gridW + 4}" height="6" rx="2" fill="#5C3D2E" />`;
+
+      // Horizontal frets (4 frets)
+      for (let r = 1; r <= 4; r++) {
+        const y = padT + r * rowGap;
+        svg += `<line x1="${padL}" y1="${y}" x2="${padL + gridW}" y2="${y}" stroke="#C8B6A6" stroke-width="2" />`;
+      }
+
+      // Vertical strings (6 to 1)
+      for (let c = 0; c < 6; c++) {
+        const x = padL + c * colGap;
+        const sw = 2.6 - c * 0.25;
+        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + gridH}" stroke="#8B5E3C" stroke-width="${sw}" />`;
+
+        // String numbers at bottom
+        svg += `<text x="${x}" y="${height - 4}" text-anchor="middle" font-size="${compact ? 10 : 11}" font-weight="700" fill="#8D7A6E">${6 - c}</text>`;
+
+        // Top O / X indicators
+        const fret = ch.frets[c];
+        const markerY = padT - 12;
+        if (fret === null) {
+          svg += `<text x="${x}" y="${markerY}" text-anchor="middle" font-size="${compact ? 12 : 14}" font-weight="700" fill="#D9534F">✕</text>`;
+        } else if (fret === 0) {
+          svg += `<circle cx="${x}" cy="${markerY - 4}" r="${compact ? 4.5 : 5.5}" fill="none" stroke="#4A9079" stroke-width="2.2" />`;
+        } else if (fret > 0 && fret <= 4) {
+          const cy = padT + (fret - 0.5) * rowGap;
+          const finger = ch.fingers[c];
+          const fill = FINGER_COLORS[finger] || '#5C3D2E';
+          const radius = compact ? 9.5 : 11.5;
+          svg += `<circle cx="${x}" cy="${cy}" r="${radius}" fill="${fill}" />`;
+          svg += `<text x="${x}" y="${cy + 4}" text-anchor="middle" font-size="${compact ? 10.5 : 12}" font-weight="700" fill="#FFF">${finger}</text>`;
+        }
+      }
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    /* =========================================================
+       5. TAB 1: Strings Logic (Click & Touch/Mouse Swipe)
+       ========================================================= */
+    const lastPluckTimes = {};
+
+    function initStringsTab() {
+      const board = document.getElementById('guitarStringsBoard');
+      STRINGS.forEach((s, idx) => {
+        const row = document.createElement('div');
+        row.className = 'string-row';
+        row.dataset.sidx = idx;
+        row.innerHTML = `
+          <div class="string-badge">${s.num}번줄<span>${s.desc.split(' ')[0]}</span></div>
+          <div class="string-wire-wrap">
+            <div class="string-wire" id="wire-${idx}" style="height:${s.thickness}px;"></div>
+          </div>
+          <div class="string-note-pill">${s.kor} (${s.eng})</div>
+        `;
+        row.addEventListener('pointerdown', () => triggerString(idx));
+        board.appendChild(row);
+      });
+
+      let dragging = false;
+      board.addEventListener('pointerdown', () => { dragging = true; });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      board.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const target = document.elementFromPoint(e.clientX, e.clientY);
+        const row = target && target.closest('.string-row');
+        if (row) {
+          triggerString(Number(row.dataset.sidx));
+        }
+      });
+
+      document.getElementById('strumAllDownBtn').addEventListener('click', () => {
+        STRINGS.forEach((_, idx) => setTimeout(() => triggerString(idx, true), idx * 55));
+      });
+      document.getElementById('strumAllUpBtn').addEventListener('click', () => {
+        [...STRINGS].reverse().forEach((_, revIdx) => {
+          const idx = 5 - revIdx;
+          setTimeout(() => triggerString(idx, true), revIdx * 55);
+        });
+      });
+    }
+
+    function triggerString(idx, force = false) {
+      const now = Date.now();
+      if (!force && lastPluckTimes[idx] && now - lastPluckTimes[idx] < 160) return;
+      lastPluckTimes[idx] = now;
+
+      const s = STRINGS[idx];
+      GuitarAudio.pluck(s.freq, 0, 2.0, 0.45);
+      const wire = document.getElementById(`wire-${idx}`);
+      if (wire) {
+        wire.classList.remove('vibrating');
+        void wire.offsetWidth;
+        wire.classList.add('vibrating');
+      }
+    }
+
+    /* =========================================================
+       6. TAB 2: Chord Book Logic
+       ========================================================= */
+    let activeChordKey = 'C';
+
+    function renderChordSelector() {
+      const container = document.getElementById('chordSelector');
+      const stu = getCurrentStudent();
+      container.innerHTML = '';
+      CHORD_ORDER.forEach((key) => {
+        const ch = CHORDS[key];
+        const done = stu.practicedChords.includes(key);
+        const btn = document.createElement('button');
+        btn.className = `chord-chip ${key === activeChordKey ? 'active' : ''} ${done ? 'done' : ''}`;
+        btn.innerHTML = `${ch.name}${done ? ' ✓' : ''}`;
+        btn.addEventListener('click', () => {
+          activeChordKey = key;
+          renderChordSelector();
+          renderChordDetail();
+          GuitarAudio.strum(getChordFreqs(key), 'down');
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderChordDetail() {
+      const ch = CHORDS[activeChordKey];
+      const stu = getCurrentStudent();
+      document.getElementById('chordSvgContainer').innerHTML = renderChordSvg(activeChordKey);
+      document.getElementById('chordLevel').textContent = ch.level;
+      document.getElementById('chordTitle').textContent = ch.title;
+      document.getElementById('chordSubtitle').textContent = ch.subtitle;
+      document.getElementById('chordTip').innerHTML = `💡 <strong>잡기 꿀팁:</strong> ${ch.tip}`;
+
+      const doneBtn = document.getElementById('markChordDoneBtn');
+      const alreadyDone = stu.practicedChords.includes(activeChordKey);
+      doneBtn.textContent = alreadyDone ? '⭐ 한 번 더 연습 완료 (+1)' : '⭐ 연습 완료 (+1)';
+    }
+
+    function initChordsTab() {
+      document.getElementById('playChordStrumBtn').addEventListener('click', () => {
+        GuitarAudio.strum(getChordFreqs(activeChordKey), 'down', 0.035, 0.3);
+      });
+      document.getElementById('playChordArpBtn').addEventListener('click', () => {
+        GuitarAudio.strum(getChordFreqs(activeChordKey), 'down', 0.22, 0.36);
+      });
+      document.getElementById('markChordDoneBtn').addEventListener('click', () => {
+        const stu = getCurrentStudent();
+        if (!stu.practicedChords.includes(activeChordKey)) {
+          stu.practicedChords.push(activeChordKey);
+        }
+        GuitarAudio.playChime(true);
+        addStars(1, `${CHORDS[activeChordKey].name} 코드 연습 완료!`);
+        renderChordSelector();
+        renderChordDetail();
+      });
+      renderChordSelector();
+      renderChordDetail();
+    }
+
+    /* =========================================================
+       7. TAB 3: Rhythm Practice Logic
+       ========================================================= */
+    let rhythmBpm = 80;
+    let rhythmPatternId = 'basic4';
+    let rhythmChord = 'C';
+    let rhythmTimer = null;
+    let rhythmStepIdx = 0;
+
+    function getActivePattern() {
+      return RHYTHM_PATTERNS.find((p) => p.id === rhythmPatternId) || RHYTHM_PATTERNS[0];
+    }
+
+    function renderRhythmBeats() {
+      const pat = getActivePattern();
+      const grid = document.getElementById('beatGrid');
+      grid.innerHTML = '';
+      pat.steps.forEach((st, idx) => {
+        const cell = document.createElement('div');
+        cell.className = 'beat-cell';
+        cell.id = `rbeat-${idx}`;
+        const arrow = st.dir === 'down' ? '↓' : st.dir === 'up' ? '↑' : '·';
+        cell.innerHTML = `
+          <div class="beat-num">${st.label}</div>
+          <div class="beat-arrow ${st.dir === 'rest' ? 'rest' : ''}">${arrow}</div>
+          <div class="beat-label">${st.text}</div>
+        `;
+        grid.appendChild(cell);
+      });
+    }
+
+    function stopRhythm() {
+      if (rhythmTimer) {
+        clearInterval(rhythmTimer);
+        rhythmTimer = null;
+      }
+      document.querySelectorAll('.beat-cell.active').forEach((el) => el.classList.remove('active'));
+      const btn = document.getElementById('rhythmToggleBtn');
+      if (btn) btn.textContent = '▶️ 리듬 시작하기';
+    }
+
+    function startRhythm() {
+      stopSong();
+      stopRhythm();
+      const pat = getActivePattern();
+      rhythmStepIdx = 0;
+      const intervalMs = (60 / rhythmBpm / pat.subdivisions) * 1000;
+      document.getElementById('rhythmToggleBtn').textContent = '⏹️ 리듬 멈추기';
+
+      const tick = () => {
+        const currentPat = getActivePattern();
+        const step = currentPat.steps[rhythmStepIdx % currentPat.steps.length];
+        document.querySelectorAll('.beat-cell.active').forEach((el) => el.classList.remove('active'));
+        const activeCell = document.getElementById(`rbeat-${rhythmStepIdx % currentPat.steps.length}`);
+        if (activeCell) activeCell.classList.add('active');
+
+        if (rhythmStepIdx % currentPat.subdivisions === 0) {
+          GuitarAudio.playClick(rhythmStepIdx % currentPat.steps.length === 0);
+        }
+        if (step.dir === 'down' || step.dir === 'up') {
+          GuitarAudio.strum(getChordFreqs(rhythmChord), step.dir, 0.025, 0.22);
+        }
+        rhythmStepIdx = (rhythmStepIdx + 1) % currentPat.steps.length;
+      };
+
+      tick();
+      rhythmTimer = setInterval(tick, intervalMs);
+    }
+
+    function initRhythmTab() {
+      const patGroup = document.getElementById('patternChoiceGroup');
+      RHYTHM_PATTERNS.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.className = `choice-pill ${p.id === rhythmPatternId ? 'active' : ''}`;
+        btn.textContent = p.name;
+        btn.addEventListener('click', () => {
+          rhythmPatternId = p.id;
+          patGroup.querySelectorAll('.choice-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const wasRunning = !!rhythmTimer;
+          stopRhythm();
+          renderRhythmBeats();
+          if (wasRunning) startRhythm();
+        });
+        patGroup.appendChild(btn);
+      });
+
+      document.querySelectorAll('#bpmChoiceGroup .choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          rhythmBpm = Number(btn.dataset.bpm);
+          document.getElementById('rhythmBpmText').textContent = rhythmBpm;
+          document.querySelectorAll('#bpmChoiceGroup .choice-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (rhythmTimer) startRhythm();
+        });
+      });
+
+      document.querySelectorAll('#rhythmChordGroup .choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          rhythmChord = btn.dataset.rchord;
+          document.querySelectorAll('#rhythmChordGroup .choice-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      document.getElementById('rhythmToggleBtn').addEventListener('click', () => {
+        if (rhythmTimer) stopRhythm();
+        else startRhythm();
+      });
+
+      renderRhythmBeats();
+    }
+
+    /* =========================================================
+       8. TAB 4: Song Practice Logic
+       ========================================================= */
+    let activeSongId = 'twinkle';
+    let songTimer = null;
+    let songMeasureIdx = 0;
+    let songBeatIdx = 0;
+
+    function getActiveSong() {
+      return SONGS.find((s) => s.id === activeSongId) || SONGS[0];
+    }
+
+    function renderSongSelector() {
+      const wrap = document.getElementById('songSelector');
+      wrap.innerHTML = '';
+      SONGS.forEach((song) => {
+        const btn = document.createElement('button');
+        btn.className = `song-chip ${song.id === activeSongId ? 'active' : ''}`;
+        btn.textContent = song.title;
+        btn.addEventListener('click', () => selectSong(song.id));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function selectSong(songId) {
+      stopSong();
+      activeSongId = songId;
+      songMeasureIdx = 0;
+      songBeatIdx = 0;
+      renderSongSelector();
+      updateSongStage(false);
+    }
+
+    function updateSongStage(isPlaying) {
+      const song = getActiveSong();
+      document.getElementById('songTitle').textContent = song.title;
+      document.getElementById('songMeta').textContent = song.meta;
+
+      const demoBtn = document.getElementById('songDemoVideoBtn');
+      if (song.videoId) {
+        demoBtn.style.display = 'inline-flex';
+      } else {
+        demoBtn.style.display = 'none';
+      }
+
+      const cur = song.measures[songMeasureIdx] || song.measures[0];
+      const next = song.measures[songMeasureIdx + 1];
+
+      document.getElementById('songCurrentChord').textContent = CHORDS[cur.chord].name;
+      document.getElementById('songCurrentSvg').innerHTML = renderChordSvg(cur.chord, true);
+      document.getElementById('songLyricBar').textContent = isPlaying ? cur.lyric : `${cur.lyric} (재생을 눌러 시작하세요)`;
+
+      if (next) {
+        document.getElementById('songNextChord').textContent = CHORDS[next.chord].name;
+        document.getElementById('songNextHint').textContent = `다음 마디: "${next.lyric}"`;
+      } else {
+        document.getElementById('songNextChord').textContent = '🎉 마무리';
+        document.getElementById('songNextHint').textContent = '마지막 마디예요! 끝까지 힘내요!';
+      }
+
+      const progress = ((songMeasureIdx + (isPlaying ? (songBeatIdx + 1) / 4 : 0)) / song.measures.length) * 100;
+      document.getElementById('songProgressFill').style.width = `${Math.min(100, progress)}%`;
+
+      const dots = document.querySelectorAll('#songMeasureDots .measure-dot');
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', isPlaying && i === songBeatIdx);
+      });
+    }
+
+    function stopSong() {
+      if (songTimer) {
+        clearInterval(songTimer);
+        songTimer = null;
+      }
+      const btn = document.getElementById('songPlayBtn');
+      if (btn) btn.textContent = '▶️ 따라치기 시작';
+      document.querySelectorAll('#songMeasureDots .measure-dot').forEach((d) => d.classList.remove('active'));
+    }
+
+    function startSong() {
+      stopRhythm();
+      stopSong();
+      const song = getActiveSong();
+      const speed = Number(document.getElementById('songSpeedSelect').value) || 1;
+      const beatMs = (60 / (song.bpm * speed)) * 1000;
+
+      if (songMeasureIdx >= song.measures.length) {
+        songMeasureIdx = 0;
+        songBeatIdx = 0;
+      }
+
+      document.getElementById('songPlayBtn').textContent = '⏸️ 잠시 멈추기';
+
+      const step = () => {
+        const currentSong = getActiveSong();
+        if (songMeasureIdx >= currentSong.measures.length) {
+          stopSong();
+          songMeasureIdx = 0;
+          songBeatIdx = 0;
+          document.getElementById('songProgressFill').style.width = '100%';
+          GuitarAudio.playChime(true);
+          addStars(2, `'${currentSong.title}' 완주 성공!`);
+          document.getElementById('songLyricBar').textContent = `🎉 '${currentSong.title}' 완주 성공! 정말 잘했어요!`;
+          return;
+        }
+
+        const measure = currentSong.measures[songMeasureIdx];
+        updateSongStage(true);
+        GuitarAudio.playClick(songBeatIdx === 0);
+        if (songBeatIdx === 0 || songBeatIdx === 2) {
+          GuitarAudio.strum(getChordFreqs(measure.chord), 'down', 0.03, 0.25);
+        }
+
+        songBeatIdx++;
+        if (songBeatIdx >= 4) {
+          songBeatIdx = 0;
+          songMeasureIdx++;
+        }
+      };
+
+      step();
+      songTimer = setInterval(step, beatMs);
+    }
+
+    function initSongsTab() {
+      renderSongSelector();
+      updateSongStage(false);
+
+      document.getElementById('songPlayBtn').addEventListener('click', () => {
+        if (songTimer) stopSong();
+        else startSong();
+      });
+
+      document.getElementById('songResetBtn').addEventListener('click', () => {
+        stopSong();
+        songMeasureIdx = 0;
+        songBeatIdx = 0;
+        updateSongStage(false);
+      });
+
+      document.getElementById('songSpeedSelect').addEventListener('change', () => {
+        if (songTimer) startSong();
+      });
+
+      document.getElementById('songDemoVideoBtn').addEventListener('click', () => {
+        const song = getActiveSong();
+        if (song.videoId) {
+          stopSong();
+          openDemoModal(song.videoId, song.videoTitle || song.title);
+        }
+      });
+    }
+
+    /* =========================================================
+       9. TAB 5: Demo Video Room (Error 153 Resilient Facade)
+       ========================================================= */
+    let activeVideoFilter = 'all';
+
+    function buildYoutubeIframe(videoId) {
+      return `<iframe
+        src="https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1&autoplay=1"
+        title="시범 연주 영상"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>`;
+    }
+
+    function renderVideoGrid() {
+      const grid = document.getElementById('videoGrid');
+      grid.innerHTML = '';
+
+      const filtered = VIDEOS.filter((v) => activeVideoFilter === 'all' || v.instrument === activeVideoFilter);
+      filtered.forEach((v) => {
+        const card = document.createElement('article');
+        card.className = 'video-card';
+        const badgeClass = v.instrument === '통기타' ? 'inst-guitar' : 'inst-ukulele';
+
+        card.innerHTML = `
+          <div class="video-stage" id="vstage-${v.id}">
+            <button class="video-thumb-btn" data-play-vid="${v.id}" aria-label="${v.title} 재생하기">
+              <img class="video-thumb-img" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title} 썸네일" loading="lazy" />
+              <div class="play-overlay">
+                <div class="play-circle">▶</div>
+                <span class="play-caption">눌러서 시범 연주 보기</span>
+              </div>
+            </button>
+          </div>
+          <div class="video-fallback-bar" id="vbar-${v.id}" style="display:none;">
+            <span>화면이 안 나오면 <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">새 창에서 영상 보기</a></span>
+            <button class="btn-outline" data-close-vid="${v.id}" style="padding:4px 9px; font-size:0.75rem;">닫기</button>
+          </div>
+          <div class="video-body">
+            <span class="inst-badge ${badgeClass}">${v.instrument}</span>
+            <h3 class="video-title">${v.title}</h3>
+            <div class="listen-point">
+              <strong>🎧 감상 포인트</strong>
+              ${v.point}
+            </div>
+            ${v.songId ? `<button class="btn-primary" data-goto-song="${v.songId}" style="width:100%;">${v.songBtnText}</button>` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-play-vid]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const vid = btn.dataset.playVid;
+          const stage = document.getElementById(`vstage-${vid}`);
+          const bar = document.getElementById(`vbar-${vid}`);
+          if (stage) stage.innerHTML = buildYoutubeIframe(vid);
+          if (bar) bar.style.display = 'flex';
+        });
+      });
+
+      grid.querySelectorAll('[data-close-vid]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderVideoGrid();
+        });
+      });
+
+      grid.querySelectorAll('[data-goto-song]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const songId = btn.dataset.gotoSong;
+          switchTab('songs');
+          selectSong(songId);
+        });
+      });
+    }
+
+    function initVideosTab() {
+      document.querySelectorAll('#videoFilterRow .choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeVideoFilter = btn.dataset.vfilter;
+          document.querySelectorAll('#videoFilterRow .choice-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderVideoGrid();
+        });
+      });
+      renderVideoGrid();
+    }
+
+    /* =========================================================
+       10. TAB 6: Profiles, Quiz & Stickers
+       ========================================================= */
+    let currentQuiz = null;
+    let quizAnswered = false;
+
+    function syncHeaderAndStickers() {
+      const stu = getCurrentStudent();
+      document.getElementById('headerStudentName').textContent = stu.name;
+      document.getElementById('headerStarCount').textContent = stu.stars;
+      document.getElementById('stickerStarTotal').textContent = stu.stars;
+      document.getElementById('practicedChordCount').textContent = stu.practicedChords.length;
+
+      // Render Profiles
+      const list = document.getElementById('studentProfileList');
+      list.innerHTML = '';
+      appState.students.forEach((s) => {
+        const pill = document.createElement('div');
+        pill.className = `profile-pill ${s.id === stu.id ? 'active' : ''}`;
+        pill.style.cursor = 'pointer';
+        pill.innerHTML = `<span>${s.name} (⭐${s.stars})</span>`;
+        pill.addEventListener('click', () => {
+          appState.activeId = s.id;
+          saveState();
+          syncHeaderAndStickers();
+          renderChordSelector();
+          renderChordDetail();
+        });
+
+        if (appState.students.length > 1) {
+          const del = document.createElement('button');
+          del.className = 'profile-del';
+          del.title = `${s.name} 삭제`;
+          del.textContent = '✕';
+          del.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (confirm(`'${s.name}' 학생의 기록을 삭제할까요?`)) {
+              appState.students = appState.students.filter((item) => item.id !== s.id);
+              if (appState.activeId === s.id) {
+                appState.activeId = appState.students[0].id;
+              }
+              saveState();
+              syncHeaderAndStickers();
+              renderChordSelector();
+              renderChordDetail();
+            }
+          });
+          pill.appendChild(del);
+        }
+        list.appendChild(pill);
+      });
+
+      // Render Stickers
+      const sGrid = document.getElementById('stickerGrid');
+      sGrid.innerHTML = '';
+      STICKERS.forEach((st) => {
+        const unlocked = stu.stars >= st.req;
+        const slot = document.createElement('div');
+        slot.className = `sticker-slot ${unlocked ? 'unlocked' : ''}`;
+        slot.innerHTML = `
+          <span class="sticker-emoji">${st.emoji}</span>
+          <div class="sticker-name">${st.name}</div>
+          <div class="sticker-req">${unlocked ? '획득 완료!' : `별 ${st.req}개 필요`}</div>
+        `;
+        sGrid.appendChild(slot);
+      });
+    }
+
+    function generateQuiz() {
+      quizAnswered = false;
+      const type = Math.floor(Math.random() * 3); // 0: string, 1: chord, 2: OX
+      const badge = document.getElementById('quizTypeBadge');
+      const qEl = document.getElementById('quizQuestion');
+      const media = document.getElementById('quizMediaArea');
+      const opts = document.getElementById('quizOptions');
+      const fb = document.getElementById('quizFeedback');
+
+      media.innerHTML = '';
+      opts.innerHTML = '';
+      fb.textContent = '';
+
+      if (type === 0) {
+        const target = STRINGS[Math.floor(Math.random() * STRINGS.length)];
+        badge.textContent = '🎸 줄 이름 퀴즈';
+        qEl.textContent = `기타의 ${target.num}번줄(${target.desc})의 계이름은 무엇일까요?`;
+
+        const listenBtn = document.createElement('button');
+        listenBtn.className = 'btn-outline';
+        listenBtn.textContent = '🔊 이 줄 소리 들어보기';
+        listenBtn.addEventListener('click', () => GuitarAudio.pluck(target.freq, 0, 1.8, 0.45));
+        media.appendChild(listenBtn);
+
+        const pool = ['미', '라', '레', '솔', '시'];
+        const choices = [target.kor];
+        while (choices.length < 4) {
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          if (!choices.includes(pick)) choices.push(pick);
+        }
+        choices.sort(() => Math.random() - 0.5);
+
+        currentQuiz = {
+          answer: target.kor,
+          exp: `${target.num}번줄은 '${target.kor}(${target.eng})'예요!`
+        };
+        renderQuizOptions(choices);
+      } else if (type === 1) {
+        const key = CHORD_ORDER[Math.floor(Math.random() * CHORD_ORDER.length)];
+        const target = CHORDS[key];
+        badge.textContent = '📖 코드 모양 퀴즈';
+        qEl.textContent = '아래 그림처럼 손가락을 잡는 코드는 무엇일까요?';
+        media.innerHTML = renderChordSvg(key, true);
+
+        const choices = [target.name];
+        while (choices.length < 4) {
+          const rk = CHORD_ORDER[Math.floor(Math.random() * CHORD_ORDER.length)];
+          const rn = CHORDS[rk].name;
+          if (!choices.includes(rn)) choices.push(rn);
+        }
+        choices.sort(() => Math.random() - 0.5);
+
+        currentQuiz = {
+          answer: target.name,
+          exp: `정답은 '${target.name}' 코드예요!`,
+          chordKey: key
+        };
+        renderQuizOptions(choices);
+      } else {
+        const item = OX_QUESTIONS[Math.floor(Math.random() * OX_QUESTIONS.length)];
+        badge.textContent = '⭕ 기타 상식 OX 퀴즈';
+        qEl.textContent = item.q;
+        currentQuiz = {
+          answer: item.ans,
+          exp: item.exp
+        };
+        renderQuizOptions(['O', 'X']);
+      }
+    }
+
+    function renderQuizOptions(choices) {
+      const opts = document.getElementById('quizOptions');
+      const fb = document.getElementById('quizFeedback');
+
+      choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt-btn';
+        btn.textContent = choice;
+        btn.addEventListener('click', () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+
+          const isCorrect = choice === currentQuiz.answer;
+          if (isCorrect) {
+            btn.classList.add('correct');
+            fb.style.color = 'var(--sage-dark)';
+            fb.textContent = `⭕ 정답이에요! ${currentQuiz.exp}`;
+            if (currentQuiz.chordKey) {
+              GuitarAudio.strum(getChordFreqs(currentQuiz.chordKey), 'down');
+            } else {
+              GuitarAudio.playChime(true);
+            }
+            addStars(1, '복습 퀴즈 정답!');
+          } else {
+            btn.classList.add('wrong');
+            fb.style.color = '#B9382C';
+            fb.textContent = `❌ 아쉬워요! ${currentQuiz.exp}`;
+            GuitarAudio.playChime(false);
+            opts.querySelectorAll('.quiz-opt-btn').forEach((b) => {
+              if (b.textContent === currentQuiz.answer) b.classList.add('correct');
+            });
+          }
+        });
+        opts.appendChild(btn);
+      });
+    }
+
+    function initQuizTab() {
+      document.getElementById('addStudentBtn').addEventListener('click', () => {
+        const input = document.getElementById('newStudentInput');
+        const name = input.value.trim();
+        if (!name) {
+          showToast('학생 이름을 입력해 주세요.');
+          return;
+        }
+        const id = 'stu_' + Date.now();
+        appState.students.push({ id, name, stars: 0, practicedChords: [] });
+        appState.activeId = id;
+        input.value = '';
+        saveState();
+        syncHeaderAndStickers();
+        renderChordSelector();
+        renderChordDetail();
+        showToast(`👤 '${name}' 학생 프로필이 추가되었어요!`);
+      });
+
+      document.getElementById('nextQuizBtn').addEventListener('click', generateQuiz);
+      syncHeaderAndStickers();
+      generateQuiz();
+    }
+
+    /* =========================================================
+       11. Navigation, Sound Toggle & Modals
+       ========================================================= */
+    function switchTab(tabId) {
+      stopRhythm();
+      stopSong();
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.toggle('active', p.id === `panel-${tabId}`);
+      });
+      if (tabId !== 'videos') {
+        // Stop any embedded video when leaving video tab
+        renderVideoGrid();
+      }
+    }
+
+    function openDemoModal(videoId, title) {
+      document.getElementById('demoModalTitle').textContent = `🎬 ${title}`;
+      document.getElementById('demoModalPlayer').innerHTML = buildYoutubeIframe(videoId);
+      document.getElementById('demoModalFallback').innerHTML = `
+        <span>영상이 재생되지 않으면 <a href="https://www.youtube.com/watch?v=${videoId}" target="_blank" rel="noopener noreferrer">새 창에서 영상 보기</a></span>
+      `;
+      document.getElementById('demoModal').classList.add('open');
+    }
+
+    function closeDemoModal() {
+      document.getElementById('demoModal').classList.remove('open');
+      document.getElementById('demoModalPlayer').innerHTML = '';
+    }
+
+    function initApp() {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('headerStudentBtn').addEventListener('click', () => switchTab('quiz'));
+
+      const soundBtn = document.getElementById('soundToggleBtn');
+      soundBtn.addEventListener('click', () => {
+        const nextMuted = !GuitarAudio.isMuted();
+        GuitarAudio.setMuted(nextMuted);
+        soundBtn.classList.toggle('muted', nextMuted);
+        soundBtn.textContent = nextMuted ? '🔇' : '🔊';
+        showToast(nextMuted ? '🔇 소리를 껐어요.' : '🔊 소리를 켰어요.');
+      });
+
+      const guideModal = document.getElementById('guideModal');
+      document.getElementById('openGuideBtn').addEventListener('click', () => guideModal.classList.add('open'));
+      document.getElementById('closeGuideBtn').addEventListener('click', () => guideModal.classList.remove('open'));
+      guideModal.addEventListener('click', (e) => {
+        if (e.target === guideModal) guideModal.classList.remove('open');
+      });
+
+      const demoModal = document.getElementById('demoModal');
+      document.getElementById('closeDemoBtn').addEventListener('click', closeDemoModal);
+      demoModal.addEventListener('click', (e) => {
+        if (e.target === demoModal) closeDemoModal();
+      });
+
+      initStringsTab();
+      initChordsTab();
+      initRhythmTab();
+      initSongsTab();
+      initVideosTab();
+      initQuizTab();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
